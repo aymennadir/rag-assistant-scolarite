@@ -1,0 +1,13 @@
+[theme]
+base = "light"
+primaryColor = "#00893A"            # vert EMSI
+backgroundColor = "#F6F7F6"
+secondaryBackgroundColor = "#EDF0ED"
+textColor = "#26292A"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

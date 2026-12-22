@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-27T17:35:22",
+  "questions_evaluees": 23,
+  "questions_transmises": 0,
+  "juge": "openai/gpt-oss-20b (Groq)",
+  "scores": {
+    "faithfulness": 0.964,
+    "answer_relevancy": 0.922,
+    "llm_context_precision_with_reference": 0.894,
+    "context_recall": 0.978
+  },
+  "scores_non_calcules": {
+    "faithfulness": 0,
+    "answer_relevancy": 0,
+    "llm_context_precision_with_reference": 1,
+    "context_recall": 0
+  }
+}

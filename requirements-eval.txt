@@ -1,0 +1,5 @@
+# Dépendances de l'évaluation RAGAS (en plus de requirements.txt)
+#   pip install -r requirements-eval.txt
+ragas==0.4.4
+langchain-groq
+matplotlib

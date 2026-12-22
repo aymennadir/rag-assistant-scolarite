@@ -1,0 +1,16 @@
+# Appel du LLM : Groq (Llama, gratuit) ou Anthropic (Claude)
+groq
+anthropic
+# Base vectorielle + embeddings locaux (gratuits, multilingues)
+chromadb
+sentence-transformers
+# Lecture des documents
+pypdf
+pypdfium2   # affichage d'une page PDF dans l'interface
+python-docx
+# Configuration (.env)
+python-dotenv
+# Interface web
+streamlit
+# Tests
+pytest

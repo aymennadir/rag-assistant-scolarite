@@ -1,0 +1,311 @@
+/* Charte EMSI : vert EMSI, gris anthracite, point rouge-orangé ; titres condensés en capitales.
+   Icônes : Font Awesome 6 (aucun emoji dans l'interface). */
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css');
+
+:root {
+  --green: #00893A;        /* vert du logo */
+  --green-dark: #006B2D;
+  --green-soft: #E4F3E9;
+  --green-line: #BFE2CB;
+  --grey: #525252;         /* gris du logo */
+  --grey-dark: #3B3D3E;
+  --grey-soft: #F1F2F1;
+  --accent: #D63C14;       /* point rouge-orangé du logo */
+  --accent-soft: #FCEDE8;
+  --paper: #F6F7F6;
+  --line: #E1E4E1;
+  --ink: #26292A;
+  --muted: #6B7070;
+}
+
+html, body, .stApp, .stMarkdown, p, li, label, input, textarea, button {
+  font-family: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+h1, h2, h3, .cond { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif !important; }
+
+.block-container { max-width: 1100px; padding-top: 1.4rem; padding-bottom: 3rem; }
+[data-testid="stDecoration"], footer { display: none; }
+
+/* ---------- En-tête ---------- */
+.hero {
+  background: #fff; border: 1px solid var(--line); border-radius: 16px;
+  padding: 22px 28px 0; margin-bottom: 1.1rem; overflow: hidden;
+  box-shadow: 0 8px 24px rgba(30, 40, 35, .06);
+}
+.hero-top { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
+.hero-top img { height: 74px; width: auto; }
+.hero-sep { width: 1px; align-self: stretch; background: var(--line); }
+.hero-text { flex: 1; min-width: 280px; }
+.hero .eyebrow {
+  color: var(--grey); font-size: .74rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+}
+.hero h1 {
+  color: var(--green) !important; font-size: 2.35rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .01em; margin: .1rem 0 .15rem; padding: 0; line-height: 1.05;
+}
+.hero p { color: var(--muted); margin: 0; font-size: .98rem; }
+.hero .badges { margin: 16px 0 18px; display: flex; gap: 8px; flex-wrap: wrap; }
+.hero .badge {
+  background: var(--green-soft); color: var(--green-dark); border: 1px solid var(--green-line);
+  border-radius: 999px; padding: 4px 12px; font-size: .78rem; font-weight: 600;
+}
+/* barre verte + touche rouge-orangée + gris, comme dans le logo */
+.hero-bar { display: flex; height: 5px; margin: 0 -28px; }
+.hero-bar .g { flex: 1; background: var(--green); }
+.hero-bar .a { width: 70px; background: var(--accent); }
+.hero-bar .k { width: 34%; background: var(--grey); }
+
+/* ---------- Onglets ---------- */
+[data-testid="stTab"] p { font-weight: 600; }
+[data-testid="stTab"][aria-selected="true"] p { color: var(--green) !important; }
+
+/* ---------- Cartes de réponse ---------- */
+.card {
+  background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px;
+  box-shadow: 0 1px 2px rgba(16, 24, 20, .04), 0 6px 16px rgba(16, 24, 20, .04);
+}
+.card .label {
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: .82rem; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px;
+}
+.card .body { font-size: 1.02rem; line-height: 1.65; color: var(--ink); }
+.card.answer { border-left: 5px solid var(--green); }
+.card.answer .label { color: var(--green); }
+.card.escalated { border-left: 5px solid var(--accent); background: #FFFBF9; }
+.card.escalated .label { color: var(--accent); }
+
+.cite {
+  display: inline-block; background: var(--green); color: #fff; border-radius: 5px;
+  padding: 0 6px; margin-left: 3px; font-size: .68rem; font-weight: 700; line-height: 1.5;
+  vertical-align: super;
+}
+.chips { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px; background: var(--green-soft);
+  border: 1px solid var(--green-line); border-radius: 999px; padding: 5px 12px; font-size: .82rem; color: var(--ink);
+}
+.chip .n {
+  background: var(--green); color: #fff; border-radius: 50%; width: 18px; height: 18px;
+  display: inline-flex; align-items: center; justify-content: center; font-size: .66rem; font-weight: 700;
+}
+.chip .score { color: var(--muted); }
+.meta { color: var(--muted); font-size: .78rem; margin-top: 12px; display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* ---------- Messages ---------- */
+[data-testid="stChatMessage"] { background: transparent; padding: .4rem 0; }
+.user-q {
+  display: inline-block; background: var(--grey); color: #fff; border-radius: 14px 14px 4px 14px;
+  padding: 10px 16px; font-size: 1rem; box-shadow: 0 4px 12px rgba(40, 40, 40, .16);
+}
+
+/* ---------- Écran d'accueil ---------- */
+.welcome { text-align: center; padding: 24px 10px 6px; }
+.welcome h3 { font-size: 1.7rem; margin-bottom: .3rem; color: var(--grey-dark); text-transform: uppercase; }
+.welcome p { color: var(--muted); margin: 0 auto; max-width: 560px; }
+.section-title {
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: .9rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--grey); margin: 18px 0 8px;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-title::before { content: ""; width: 14px; height: 4px; background: var(--green); border-radius: 2px; }
+
+/* Boutons « questions fréquentes » de la zone principale */
+.stMainBlockContainer .stButton button {
+  background: #fff; border: 1px solid var(--line); border-radius: 10px; color: var(--ink);
+  text-align: left; justify-content: flex-start; padding: 12px 14px; min-height: 60px;
+  transition: all .15s ease; box-shadow: 0 1px 2px rgba(16, 24, 20, .04);
+}
+.stMainBlockContainer .stButton button:hover {
+  border-color: var(--green); color: var(--green-dark); transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0, 137, 58, .12);
+}
+.stMainBlockContainer [data-testid="stFormSubmitButton"] button {
+  background: var(--green); color: #fff; border-color: var(--green);
+}
+
+/* ---------- Indicateurs ---------- */
+[data-testid="stMetric"] {
+  background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--green);
+  border-radius: 12px; padding: 14px 18px;
+}
+[data-testid="stMetricLabel"] p {
+  font-size: .76rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em;
+}
+[data-testid="stMetricValue"] { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; color: var(--grey-dark); }
+
+/* ---------- Étapes du pipeline ---------- */
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 8px; }
+.steps.six { grid-template-columns: repeat(6, 1fr); }
+.step { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 14px; }
+.step .num {
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 1.9rem; font-weight: 700;
+  color: var(--green); line-height: 1;
+}
+.step h4 {
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; margin: 8px 0 4px; font-size: 1.08rem;
+  color: var(--grey-dark); text-transform: uppercase;
+}
+.step p { font-size: .84rem; color: var(--muted); margin: 0; line-height: 1.45; }
+.step .tag {
+  display: inline-block; margin-top: 10px; font-size: .66rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; border-radius: 6px; padding: 2px 8px;
+}
+.tag.det { background: var(--grey-soft); color: var(--grey); }
+.tag.ia  { background: var(--green-soft); color: var(--green-dark); }
+.tag.hum { background: var(--accent-soft); color: var(--accent); }
+@media (max-width: 1100px) { .steps, .steps.six { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---------- Barre latérale ---------- */
+[data-testid="stSidebar"] { background: var(--grey-dark); border-right: 4px solid var(--green); }
+[data-testid="stSidebar"] * { color: #E9ECEA; }
+[data-testid="stSidebar"] .brand { background: #fff; border-radius: 12px; padding: 12px 12px 10px; margin: 2px 0 6px; }
+[data-testid="stSidebar"] .brand img { width: 100%; height: auto; display: block; }
+[data-testid="stSidebar"] .brand .sub {
+  color: var(--grey) !important; font-size: .72rem; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); text-align: center;
+}
+[data-testid="stSidebar"] .side-title {
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: .82rem; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase; color: #6FD08F !important; margin: 18px 0 8px;
+}
+[data-testid="stSidebar"] .doc {
+  display: flex; gap: 10px; align-items: center; padding: 7px 10px; border-radius: 8px;
+  background: rgba(255, 255, 255, .06); margin-bottom: 6px; font-size: .82rem;
+}
+[data-testid="stSidebar"] .doc .ext {
+  font-size: .6rem; font-weight: 700; background: var(--accent); color: #fff !important; border-radius: 4px; padding: 1px 5px;
+}
+[data-testid="stSidebar"] .kv { display: flex; justify-content: space-between; font-size: .82rem; padding: 3px 0; }
+[data-testid="stSidebar"] .kv span:last-child { color: #fff; font-weight: 600; }
+[data-testid="stSidebar"] .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+[data-testid="stSidebar"] .stButton button {
+  background: transparent; border: 1px solid rgba(255, 255, 255, .25); border-radius: 10px; width: 100%;
+}
+[data-testid="stSidebar"] .stButton button:hover { border-color: #6FD08F; background: rgba(0, 137, 58, .18); }
+[data-testid="stSidebar"] .demo-note {
+  margin-top: 14px; padding: 8px 10px; border-radius: 8px; border-left: 3px solid var(--accent);
+  background: rgba(255, 255, 255, .05); font-size: .74rem; color: #C9CECB !important;
+}
+
+/* ---------- Extraits dépliables ---------- */
+[data-testid="stExpander"] details { background: #fff; border: 1px solid var(--line); border-radius: 10px; margin-top: 8px; }
+[data-testid="stExpander"] summary { font-size: .88rem; color: var(--green-dark); font-weight: 600; }
+
+/* ---------- Réponse en cours (streaming) ---------- */
+.card.thinking .label { margin-bottom: 10px; }
+.dots { display: flex; gap: 6px; }
+.dots span {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--green); opacity: .25;
+  animation: blink 1.2s infinite ease-in-out;
+}
+.dots span:nth-child(2) { animation-delay: .2s; }
+.dots span:nth-child(3) { animation-delay: .4s; background: var(--accent); }
+@keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+.caret {
+  display: inline-block; width: 8px; height: 1.05em; margin-left: 3px; vertical-align: text-bottom;
+  background: var(--accent); animation: caret 1s steps(2) infinite;
+}
+@keyframes caret { 50% { opacity: 0; } }
+
+/* =====================================================================
+   Icônes Font Awesome
+   - dans le HTML : <i class="fa-solid fa-…">
+   - sur les composants Streamlit (onglets, boutons, avatars, avis), qui n'acceptent pas le HTML :
+     icône Font Awesome insérée en CSS (::before), l'icône d'origine est masquée.
+   ===================================================================== */
+.badge i { margin-right: 5px; }
+.meta i { margin-right: 4px; opacity: .85; }
+
+/* Onglets */
+[data-testid="stTab"] p::before {
+  font-family: "Font Awesome 6 Free"; font-weight: 900; margin-right: 8px;
+}
+/* icône de chaque onglet : définie par chaque application (app/ui.py, setup_page) */
+
+/* Avatars du chat (le <span> d'origine est masqué entièrement pour centrer l'icône) */
+[data-testid="stChatMessageAvatarUser"] > span,
+[data-testid="stChatMessageAvatarAssistant"] > span { display: none; }
+[data-testid="stChatMessageAvatarUser"],
+[data-testid="stChatMessageAvatarAssistant"] {
+  display: flex; align-items: center; justify-content: center;
+  width: 2.2rem; height: 2.2rem; border-radius: 10px;
+}
+[data-testid="stChatMessageAvatarUser"] { background: var(--grey) !important; }
+[data-testid="stChatMessageAvatarAssistant"] { background: var(--green) !important; }
+[data-testid="stChatMessageAvatarUser"]::before,
+[data-testid="stChatMessageAvatarAssistant"]::before {
+  font-family: "Font Awesome 6 Free"; font-weight: 900; color: #fff; font-size: 1rem;
+}
+[data-testid="stChatMessageAvatarUser"]::before { content: "\f501"; }       /* user-graduate */
+[data-testid="stChatMessageAvatarAssistant"]::before { content: "\f19d"; }  /* graduation-cap */
+
+/* Boutons (repérés par leur clé Streamlit : classe st-key-…) */
+.st-key-new-conv button p::before,
+.st-key-staff-logout button p::before,
+.st-key-staff-refresh button p::before,
+[class*="st-key-sugg-"] button p::before,
+[class*="st-key-src-"] button p::before,
+[class*="st-key-dl-"] button p::before,
+[data-testid="stFormSubmitButton"] button p::before {
+  font-family: "Font Awesome 6 Free"; font-weight: 900; margin-right: 8px;
+}
+.st-key-new-conv button p::before { content: "\2b"; }                                 /* plus */
+.st-key-staff-logout button p::before { content: "\f2f5"; }                           /* right-from-bracket */
+.st-key-staff-refresh button p::before { content: "\f2f1"; }                          /* arrows-rotate */
+[class*="st-key-sugg-"] button p::before { content: "\f059"; color: var(--green); }   /* circle-question */
+[class*="st-key-src-"] button p::before { content: "\f1c1"; color: var(--accent); }   /* file-pdf */
+[class*="st-key-dl-"] button p::before { content: "\f019"; }                           /* download */
+/* Boutons de formulaire : icône selon la clé du bouton (classe st-key-<clé>) */
+[data-testid="stFormSubmitButton"] button p::before { content: "\f1d8"; }  /* paper-plane (par défaut) */
+.st-key-login-go button p::before { content: "\f2f6"; }                    /* right-to-bracket */
+.st-key-track-go button p::before { content: "\f002"; }                    /* magnifying-glass */
+[class*="st-key-mail-go-"] button p::before { content: "\f0e0"; }          /* envelope */
+
+/* Suivi des demandes et e-mail */
+.notify {
+  margin: 8px 0 4px; padding: 10px 14px; border-radius: 10px; font-size: .9rem;
+  background: var(--grey-soft); border: 1px solid var(--line); color: var(--ink);
+}
+.notify i { margin-right: 8px; color: var(--grey); }
+.notify.ok { background: var(--green-soft); border-color: var(--green-line); }
+.notify.ok i { color: var(--green); }
+.card.ticket { margin-bottom: 12px; }
+.card.ticket.pending { border-left: 5px solid var(--accent); }
+.card.ticket.pending .label { color: var(--accent); }
+.card.ticket.answered { border-left: 5px solid var(--green); }
+.card.ticket.answered .label { color: var(--green); }
+.card.ticket .label i, .card .label > i { margin: 0 4px 0 2px; }
+.card.ticket .tq { font-style: italic; color: var(--grey); margin-bottom: 8px; }
+.meta i { margin-right: 4px; }
+
+/* Avis pouce levé / baissé */
+[data-testid="stFeedbackButton"] [data-testid="stIconMaterial"] { display: none; }
+[data-testid="stFeedbackButton"]::before {
+  font-family: "Font Awesome 6 Free"; font-weight: 400; font-size: 1.1rem; color: var(--muted);
+  transition: color .15s ease;
+}
+[data-testid="stFeedbackButton"][aria-label="Thumbs up"]::before { content: "\f164"; }
+[data-testid="stFeedbackButton"][aria-label="Thumbs down"]::before { content: "\f165"; }
+[data-testid="stFeedbackButton"][aria-label="Thumbs up"]:hover::before { font-weight: 900; color: var(--green); }
+[data-testid="stFeedbackButton"][aria-label="Thumbs down"]:hover::before { font-weight: 900; color: var(--accent); }
+.rated { font-size: .85rem; color: var(--muted); white-space: nowrap; }
+.rated i { margin-right: 6px; font-size: 1rem; }
+.rated.up i { color: var(--green); }
+.rated.down i { color: var(--accent); }
+
+/* Barre latérale */
+[data-testid="stSidebar"] .side-title i { margin-right: 6px; }
+[data-testid="stSidebar"] .doc i { font-size: .95rem; width: 14px; text-align: center; }
+[data-testid="stSidebar"] .doc .fa-file-pdf { color: #F26A44 !important; }
+[data-testid="stSidebar"] .doc .fa-file-lines { color: #6FD08F !important; }
+[data-testid="stSidebar"] .status i { font-size: .5rem; vertical-align: middle; margin-right: 6px; }
+[data-testid="stSidebar"] .status.ok i { color: #6FD08F !important; }
+[data-testid="stSidebar"] .status.ko i { color: #F26A44 !important; }
+
+/* Étapes du pipeline */
+.step .num { display: flex; align-items: center; justify-content: space-between; }
+.step .num i { font-size: 1.15rem; color: var(--green); opacity: .35; }
+
+/* Liens dans la barre latérale (fond sombre) */
+[data-testid="stSidebar"] a { color: #8FD3A8 !important; }

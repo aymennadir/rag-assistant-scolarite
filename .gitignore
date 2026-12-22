@@ -1,0 +1,16 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Générés automatiquement
+data/chroma_db/
+logs/
+evaluation/resultats.csv
+
+# Rapports, guide, presentation et video (non publies)
+*.docx
+*.mp4
+presentation/
