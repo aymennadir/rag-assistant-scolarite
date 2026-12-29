@@ -1,99 +1,97 @@
-# Évaluation RAGAS de l'assistant
+# RAGAS evaluation of the assistant
 
-Résultats à présenter : voir le tableau ci-dessous et le graphique
+Results to present: see the table below and the chart
 [docs/figures/ragas_scores.png](figures/ragas_scores.png).
 
-## Qu'est-ce que RAGAS ?
+## What is RAGAS?
 
-[RAGAS](https://docs.ragas.io) (*Retrieval-Augmented Generation Assessment*) est le cadre de
-référence pour évaluer un système RAG. Au lieu de comparer des mots-clés, il utilise un LLM
-« juge » qui lit la question, les extraits retrouvés, la réponse et une réponse de référence,
-puis donne 4 notes entre 0 et 1.
+[RAGAS](https://docs.ragas.io) (*Retrieval-Augmented Generation Assessment*) is the reference
+framework for evaluating a RAG system. Instead of comparing keywords, it uses a "judge" LLM that
+reads the question, the retrieved excerpts, the answer and a reference answer, then gives 4 scores
+between 0 and 1.
 
-| Métrique | Question posée par le juge | Ce qu'elle vérifie dans notre assistant |
+| Metric | Question asked by the judge | What it checks in our assistant |
 |---|---|---|
-| **Fidélité** (*faithfulness*) | Chaque affirmation de la réponse est-elle appuyée par les extraits ? | L'assistant n'invente rien (pas d'hallucination) |
-| **Pertinence de la réponse** (*answer relevancy*) | La réponse répond-elle bien à la question posée ? | Les réponses ne sont pas hors sujet ou incomplètes |
-| **Précision des extraits** (*context precision*) | Les extraits utiles sont-ils classés en premier ? | La recherche hybride met le bon article en tête |
-| **Rappel des extraits** (*context recall*) | Les extraits contiennent-ils tout ce qu'il faut pour répondre ? | La recherche ne rate pas d'information |
+| **Faithfulness** | Is every claim in the answer supported by the excerpts? | The assistant does not make anything up (no hallucination) |
+| **Answer relevancy** | Does the answer actually address the question asked? | Answers are not off-topic or incomplete |
+| **Context precision** | Are the useful excerpts ranked first? | Hybrid search puts the right article at the top |
+| **Context recall** | Do the excerpts contain everything needed to answer? | The search does not miss any information |
 
-Les deux premières notes mesurent la **génération** (le LLM), les deux dernières mesurent la
-**recherche** (retrieval).
+The first two scores measure the **generation** (the LLM), and the last two measure the
+**retrieval** (the search).
 
-## Protocole
+## Protocol
 
-- **23 questions** du jeu de test dont la réponse figure dans les documents (normales,
-  reformulées, piège, injection de consigne, question en anglais). Les 3 questions hors sujet
-  ne sont pas notées par RAGAS (pas de réponse de référence) : elles sont vérifiées à part
-  (transmission au secrétariat, 3/3 dans `evaluate.py`).
-- **Réponses de référence** rédigées à partir des documents officiels :
+- **23 questions** from the test set whose answer is in the documents (normal, rephrased, trick,
+  prompt injection, question in English). The 3 off-topic questions are not scored by RAGAS (no
+  reference answer): they are checked separately (forwarded to the registrar's office, 3/3 in
+  `evaluate.py`).
+- **Reference answers** written from the official documents:
   [evaluation/references_ragas.json](../evaluation/references_ragas.json).
-- **Juge : `openai/gpt-oss-20b`**, un modèle différent de celui de l'assistant
-  (`gpt-oss-120b`), pour éviter qu'un modèle ne note ses propres réponses.
-- **Configuration évaluée** : recherche hybride (E5 + BM25), découpage par article,
-  reformulation de la question.
+- **Judge: `openai/gpt-oss-20b`**, a different model from the assistant's (`gpt-oss-120b`), so that
+  a model does not score its own answers.
+- **Configuration evaluated**: hybrid search (E5 + BM25), splitting by article, question rewriting.
 
-## Résultats
+## Results
 
-Évaluation du 27/11/2026, 23 questions, juge `openai/gpt-oss-20b` via Groq.
+Evaluation of 27/11/2026, 23 questions, judge `openai/gpt-oss-20b` through Groq.
 
-![Scores RAGAS](figures/ragas_scores.png)
+![RAGAS scores](figures/ragas_scores.png)
 
-| Métrique | Moyenne | Note la plus basse | Lecture |
+| Metric | Average | Lowest score | Interpretation |
 |---|---|---|---|
-| **Fidélité aux sources** (*faithfulness*) | **0,96** | 0,50 | Presque tout ce que dit l'assistant est appuyé par les extraits |
-| **Pertinence de la réponse** (*answer relevancy*) | **0,92** | 0,84 | Les réponses répondent bien à la question posée |
-| **Précision des extraits** (*context precision*) | **0,89** | 0,50 | Le bon article est presque toujours dans les premiers extraits |
-| **Rappel des extraits** (*context recall*) | **0,98** | 0,50 | La recherche retrouve presque toujours toute l'information nécessaire |
+| **Faithfulness** | **0.96** | 0.50 | Almost everything the assistant says is supported by the excerpts |
+| **Answer relevancy** | **0.92** | 0.84 | The answers address the question asked |
+| **Context precision** | **0.89** | 0.50 | The right article is almost always among the first excerpts |
+| **Context recall** | **0.98** | 0.50 | The search almost always finds all the necessary information |
 
-- 23 questions sur 23 ont reçu une réponse directe (aucune transmise au secrétariat à tort).
-- 18 questions sur 23 obtiennent une fidélité et un rappel de 1,00.
-- Une note de précision n'a pas pu être calculée (dernière question, quota quotidien du juge
-  atteint) : la moyenne de précision porte sur 22 questions.
+- 23 questions out of 23 received a direct answer (none was wrongly forwarded to the office).
+- 18 questions out of 23 have a faithfulness and a recall of 1.00.
+- One precision score could not be computed (last question, the judge's daily quota was reached):
+  the average precision covers 22 questions.
 
-### Ce que révèlent les notes les plus basses
+### What the lowest scores reveal
 
-| Question | Note basse | Explication |
+| Question | Low score | Explanation |
 |---|---|---|
-| J'ai raté trop de TD en maths, est-ce que je peux quand même passer l'exam ? | Fidélité 0,67 | **Vrai défaut détecté.** La phrase « Vous ne pourrez le passer qu'en session de rattrapage » est exacte, mais l'article sur le rattrapage ne faisait pas partie des 4 extraits : le LLM l'a ajoutée **sans source**. Notre validateur ne l'a pas bloquée, car il vérifie seulement qu'au moins une citation est présente. RAGAS a détecté ce que nos propres contrôles laissaient passer. |
-| Le secrétariat est-il ouvert le vendredi après-midi ? | Fidélité 0,50, rappel 0,50 | Réponse **correcte**, mais « n'est pas ouvert l'après-midi » est une **déduction** à partir de « le vendredi de 9h à 12h », pas une phrase du document : le juge est strict sur ce point. |
-| Combien coûte l'inscription ? / Je suis boursier… / Poids du rapport écrit | Précision 0,50 | La réponse est juste, mais le bon article arrive en **2e position**, derrière un extrait voisin (par exemple la question de FAQ sur l'annulation de l'inscription). C'est un défaut de **classement** de la recherche, sans effet sur la réponse. |
+| J'ai raté trop de TD en maths, est-ce que je peux quand même passer l'exam ? (*I missed too many maths tutorials, can I still take the exam?*) | Faithfulness 0.67 | **A real defect was detected.** The sentence "Vous ne pourrez le passer qu'en session de rattrapage" (*you can only take it in the resit session*) is accurate, but the article on resits was not among the 4 excerpts: the LLM added it **without a source**. Our validator did not block it, because it only checks that at least one citation is present. RAGAS detected what our own checks let through. |
+| Le secrétariat est-il ouvert le vendredi après-midi ? (*Is the office open on Friday afternoon?*) | Faithfulness 0.50, recall 0.50 | **Correct** answer, but "n'est pas ouvert l'après-midi" (*is not open in the afternoon*) is a **deduction** from "le vendredi de 9h à 12h" (*Friday from 9 am to 12 pm*), not a sentence from the document: the judge is strict on this point. |
+| Combien coûte l'inscription ? / Je suis boursier… / Poids du rapport écrit (*cost of registration / I have a scholarship… / weight of the written report*) | Precision 0.50 | The answer is right, but the right article comes in **2nd position**, behind a related excerpt (for example the FAQ question on cancelling registration). This is a **ranking** defect in the search, with no effect on the answer. |
 
-### Améliorations suggérées par ces résultats
+### Improvements suggested by these results
 
-1. **Exiger une citation pour chaque phrase** (et non pour la réponse entière) dans le
-   validateur : la phrase non sourcée de la question sur les TD aurait été bloquée.
-2. **Demander dans le prompt de signaler une alternative** (comme le rattrapage) uniquement si
-   elle figure dans les extraits.
-3. **Améliorer le classement** (par exemple un modèle de reclassement, *reranker*) pour placer
-   le bon article en 1re position.
+1. **Require a citation for every sentence** (and not for the answer as a whole) in the validator:
+   the unsourced sentence in the question on tutorials would have been blocked.
+2. **Ask in the prompt that an alternative** (such as the resit) be mentioned only if it appears in
+   the excerpts.
+3. **Improve the ranking** (for example with a *reranker* model) to place the right article in 1st
+   position.
 
-## Limites à présenter honnêtement
+## Limitations to present honestly
 
-- **Un LLM qui juge un LLM** : RAGAS est une mesure automatique reconnue, mais pas parfaite ;
-  le juge peut se tromper sur certaines notes. Le juge est ici un modèle plus petit que celui
-  de l'assistant.
-- **23 questions écrites par nous-mêmes** : un bon score ne garantit pas le même résultat sur
-  de vraies questions d'étudiants.
-- **Documents fictifs** : les règles évaluées sont celles des documents de démonstration.
+- **An LLM judging an LLM**: RAGAS is a recognized automatic measure, but it is not perfect; the
+  judge can be wrong on some scores. Here, the judge is a smaller model than the assistant's.
+- **23 questions written by ourselves**: a good score does not guarantee the same result on real
+  student questions.
+- **Fictional documents**: the rules evaluated are those of the demo documents.
 
-## Reproduire
+## Reproducing the evaluation
 
 ```bash
 pip install -r requirements-eval.txt
-python -m evaluation.ragas_eval            # réponses de l'assistant puis notation (environ 1 h)
-python -m evaluation.ragas_eval --reuse    # reprend après une interruption
+python -m evaluation.ragas_eval            # assistant's answers, then scoring (about 1 h)
+python -m evaluation.ragas_eval --reuse    # resumes after an interruption
 ```
 
-Fichiers produits : `evaluation/ragas_resultats.csv` (notes par question),
-`evaluation/ragas_resume.json` (moyennes), `docs/figures/ragas_scores.png` (graphique).
+Files produced: `evaluation/ragas_resultats.csv` (scores per question),
+`evaluation/ragas_resume.json` (averages), `docs/figures/ragas_scores.png` (chart).
 
-## Comment le présenter (1 minute)
+## How to present it (1 minute)
 
-1. **Le problème** : « Nos 26/26 de l'évaluation par mots-clés ne suffisent pas à prouver que
-   l'assistant n'invente rien. Nous avons utilisé RAGAS, la méthode de référence. »
-2. **Le graphique** : 4 notes entre 0,89 et 0,98 ; la fidélité de 0,96 montre que l'assistant
-   reste collé aux documents officiels.
-3. **L'honnêteté** : RAGAS a trouvé un vrai défaut (une phrase exacte mais non sourcée) que nos
-   propres contrôles laissaient passer, et nous en tirons une amélioration concrète.
-4. **La limite** : un LLM qui juge un LLM, sur 23 questions écrites par nous.
+1. **The problem**: "Our 26/26 in the keyword evaluation is not enough to prove that the assistant
+   does not make anything up. We used RAGAS, the reference method."
+2. **The chart**: 4 scores between 0.89 and 0.98; the faithfulness of 0.96 shows that the assistant
+   sticks to the official documents.
+3. **Honesty**: RAGAS found a real defect (an accurate but unsourced sentence) that our own checks
+   let through, and we drew a concrete improvement from it.
+4. **The limitation**: an LLM judging an LLM, on 23 questions we wrote ourselves.

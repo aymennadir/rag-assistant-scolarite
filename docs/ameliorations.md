@@ -1,80 +1,80 @@
-# Améliorations de la recherche : mesures avant / après
+# Search improvements: before / after measurements
 
-Matériau pour l'étape 6 du rapport (*Self-evaluation & creativity*). Toutes les mesures sont
-reproductibles : chaque amélioration s'active ou se désactive dans `.env`, et chaque exécution
-de l'évaluation est enregistrée dans `evaluation/historique.csv`.
+Material for step 6 of the report (*Self-evaluation & creativity*). All measurements are
+reproducible: each improvement can be switched on or off in `.env`, and each evaluation run is
+recorded in `evaluation/historique.csv`.
 
-## Le problème de départ
+## The initial problem
 
-Avec la configuration initiale, 4 questions sur 26 échouaient. Le LLM n'était pas en cause :
-**le bon extrait n'était pas retrouvé**, donc il n'était jamais envoyé au modèle. Exemples :
+With the initial configuration, 4 questions out of 26 failed. The LLM was not to blame:
+**the right excerpt was not retrieved**, so it was never sent to the model. Examples:
 
-| Question | Rang du bon extrait (sur 10) |
+| Question (translation) | Rank of the right excerpt (out of 10) |
 |---|---|
-| Combien coûte un duplicata de carte étudiante ? | 8e |
-| Quelle est la note maximale après le rattrapage ? | 7e |
-| What is the deadline for registration? | 9e |
-| Quand ont lieu les examens du semestre 1 ? | non trouvé |
+| Combien coûte un duplicata de carte étudiante ? (*How much does a duplicate student card cost?*) | 8th |
+| Quelle est la note maximale après le rattrapage ? (*What is the maximum grade after the resit?*) | 7th |
+| What is the deadline for registration? | 9th |
+| Quand ont lieu les examens du semestre 1 ? (*When are the semester 1 exams?*) | not found |
 
-Seuls les 4 premiers extraits sont envoyés au LLM : la qualité de la **recherche** limite donc
-la qualité de la **réponse**.
+Only the first 4 excerpts are sent to the LLM, so the quality of the **search** limits the
+quality of the **answer**.
 
-## Les quatre améliorations
+## The four improvements
 
-| # | Amélioration | Principe | Type |
+| # | Improvement | Principle | Type |
 |---|---|---|---|
-| 1 | **Recherche hybride** | On combine la recherche par le sens (embeddings) et la recherche par mots-clés (BM25). Les deux classements sont fusionnés par *Reciprocal Rank Fusion*. | Déterministe |
-| 2 | **Meilleur modèle d'embeddings** | `multilingual-e5-small`, entraîné spécifiquement pour la recherche et multilingue, remplace `paraphrase-multilingual-MiniLM`. | Déterministe (modèle local) |
-| 3 | **Découpage par article** | Un extrait = une unité logique (article, question de FAQ, section), précédée de son contexte : `[Règlement des études > TITRE III > Article 6 - Session de rattrapage]`. | Déterministe |
-| 4 | **Reformulation de la question** | Le LLM traduit la question en vocabulaire officiel et en français avant la recherche : « J'ai raté trop de TD » → « absences non justifiées TD étudiant défaillant examen ». | IA générative |
+| 1 | **Hybrid search** | Semantic search (embeddings) is combined with keyword search (BM25). The two rankings are merged with *Reciprocal Rank Fusion*. | Deterministic |
+| 2 | **Better embedding model** | `multilingual-e5-small`, trained specifically for search and multilingual, replaces `paraphrase-multilingual-MiniLM`. | Deterministic (local model) |
+| 3 | **Splitting by article** | One excerpt = one logical unit (article, FAQ question, section), preceded by its context: `[Règlement des études > TITRE III > Article 6 - Session de rattrapage]`. | Deterministic |
+| 4 | **Question rewriting** | The LLM translates the question into official vocabulary, in French, before the search: "J'ai raté trop de TD" (*I missed too many tutorials*) → "absences non justifiées TD étudiant défaillant examen". | Generative AI |
 
-## Résultats
+## Results
 
-**Jeu de test :** 26 questions (23 dont la réponse est dans les documents, 3 hors sujet), dont des
-questions reformulées, un piège, une tentative d'injection et une question en anglais.
+**Test set:** 26 questions (23 whose answer is in the documents, 3 off-topic), including rephrased
+questions, a trick question, an injection attempt and a question in English.
 
-**Indicateurs :**
-- **Hit@4** : le bon extrait fait-il partie des 4 extraits envoyés au LLM ?
-- **MRR** : rang moyen du bon extrait (1,00 = toujours en 1re position).
-- **Score final** : réponse correcte, ou transmission à un humain quand c'est attendu.
+**Metrics:**
+- **Hit@4**: is the right excerpt among the 4 excerpts sent to the LLM?
+- **MRR**: average rank of the right excerpt (1.00 = always in 1st position).
+- **Final score**: correct answer, or forwarding to a human when expected.
 
-| Configuration | Hit@4 | MRR | Score final |
+| Configuration | Hit@4 | MRR | Final score |
 |---|---|---|---|
-| Départ : MiniLM, découpage fixe (500 car.), recherche sémantique | 19/23 (83 %) | 0,70 | 22/26 (85 %) |
-| + 1. Recherche hybride | 20/23 (87 %) | 0,87 | |
-| + 2. Embeddings E5 | 22/23 (96 %) | 0,89 | |
-| + 3. Découpage par article | **23/23 (100 %)** | 0,89 | |
-| + 4. Reformulation de la question | **23/23 (100 %)** | **0,96** | **26/26 (100 %)** |
+| Start: MiniLM, fixed splitting (500 char.), semantic search | 19/23 (83%) | 0.70 | 22/26 (85%) |
+| + 1. Hybrid search | 20/23 (87%) | 0.87 | |
+| + 2. E5 embeddings | 22/23 (96%) | 0.89 | |
+| + 3. Splitting by article | **23/23 (100%)** | 0.89 | |
+| + 4. Question rewriting | **23/23 (100%)** | **0.96** | **26/26 (100%)** |
 
-À titre de comparaison, E5 **sans** recherche hybride donne 20/23 et un MRR de 0,85 : les deux
-améliorations sont complémentaires.
+For comparison, E5 **without** hybrid search gives 20/23 and an MRR of 0.85: the two improvements
+complement each other.
 
-**Ce que chaque étape a corrigé :**
-- **Recherche hybride :** « duplicata » et « rattrapage », des mots exacts que les embeddings ratent.
-- **E5 :** la question en anglais et « semestre 1 ».
-- **Découpage par article :** la dernière question (« arriver avant l'examen »). Les extraits ne
-  mélangent plus plusieurs sujets.
-- **Reformulation :** le bon extrait passe en 1re position pour 21 questions sur 23 (MRR de 0,89 à 0,96).
+**What each step fixed:**
+- **Hybrid search:** "duplicata" and "rattrapage", exact words that the embeddings miss.
+- **E5:** the question in English and "semestre 1".
+- **Splitting by article:** the last question ("arriver avant l'examen", *arriving before the exam*).
+  Excerpts no longer mix several topics.
+- **Rewriting:** the right excerpt moves to 1st position for 21 questions out of 23 (MRR from 0.89 to 0.96).
 
-## Coûts et compromis (à discuter honnêtement)
+## Costs and trade-offs (to be discussed honestly)
 
-| Aspect | Effet |
+| Aspect | Effect |
 |---|---|
-| **Latence** | La reformulation ajoute un appel au LLM, mais la latence moyenne reste d'environ 6 s par question. |
-| **Seuil de pertinence** | Avec E5, les scores sont resserrés : 0,82 à 0,93 pour les bonnes questions, jusqu'à 0,86 pour les questions hors sujet. Le seuil (0,80) n'écarte plus que les questions très éloignées. Les autres sont arrêtées par la 2e barrière : le LLM répond « JE_NE_SAIS_PAS » et le validateur transmet la question à un humain. Les 3 questions hors sujet ont bien été transmises. |
-| **Découpage par article** | Il repose sur la reconnaissance des titres (« Article N », « TITRE », « Q. », sections numérotées). Pour transférer le projet vers une autre organisation, il faut adapter ces règles (`src/chunking.py`). |
-| **Reformulation** | Elle utilise l'IA : elle peut se tromper. C'est pourquoi on cherche **avec la question d'origine ET la reformulation**, puis on fusionne. Une mauvaise reformulation ne peut pas faire disparaître un bon résultat. |
-| **Taille du jeu de test** | 26 questions, écrites par nous-mêmes : un score de 100 % ne garantit pas 100 % en conditions réelles. Il faudrait des questions posées par de vrais étudiants. |
+| **Latency** | Rewriting adds an LLM call, but the average latency stays at about 6 s per question. |
+| **Relevance threshold** | With E5, scores are close together: 0.82 to 0.93 for valid questions, up to 0.86 for off-topic questions. The threshold (0.80) now only rejects very distant questions. The others are stopped by the 2nd barrier: the LLM replies "JE_NE_SAIS_PAS" (*I don't know*) and the validator forwards the question to a human. All 3 off-topic questions were indeed forwarded. |
+| **Splitting by article** | It relies on recognizing headings ("Article N", "TITRE", "Q.", numbered sections). To transfer the project to another organization, these rules must be adapted (`src/chunking.py`). |
+| **Rewriting** | It uses AI, so it can be wrong. This is why the search uses **the original question AND the rewritten one**, and then merges the results. A bad rewrite cannot make a good result disappear. |
+| **Size of the test set** | 26 questions, written by ourselves: a 100% score does not guarantee 100% in real conditions. Questions asked by real students would be needed. |
 
-## Reproduire les mesures
+## Reproducing the measurements
 
 ```bash
-# Configuration de départ
+# Initial configuration
 EMBEDDING_MODEL=paraphrase-multilingual-MiniLM-L12-v2 CHUNKING=fixed HYBRID_SEARCH=false QUERY_REWRITE=false SIMILARITY_THRESHOLD=0.35
 python -m scripts.build_index
-python -m evaluation.evaluate --recherche   # recherche seule (rapide)
-python -m evaluation.evaluate               # évaluation complète
+python -m evaluation.evaluate --recherche   # search only (fast)
+python -m evaluation.evaluate               # full evaluation
 ```
 
-Activez ensuite les améliorations une par une dans `.env`. Relancez `build_index` après tout
-changement de `EMBEDDING_MODEL` ou de `CHUNKING`.
+Then enable the improvements one by one in `.env`. Rerun `build_index` after any change to
+`EMBEDDING_MODEL` or `CHUNKING`.
